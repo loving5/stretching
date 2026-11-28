@@ -137,22 +137,25 @@ A small one-time increase after the first Settings open is expected; repeated op
 
 ## Release package and clean machine
 
-- [ ] The self-contained win-x64 publish succeeds.
-- [ ] Publish output contains `Stretching.exe` and no `.pdb`.
-- [ ] `Stretching.exe` file properties show version `1.0.0`.
-- [ ] The ZIP contains `Stretching.exe`, `README.md`, and `LICENSE` inside a top-level `Stretching-v1.0.0-win-x64` folder.
-- [ ] The SHA256 checksum matches the value published with the release.
+Two packages are published: **lightweight** (`Stretching-v1.0.0-win-x64.zip`, framework-dependent) and **portable** (`Stretching-v1.0.0-win-x64-portable.zip`, self-contained).
+
+- [ ] Both win-x64 publishes succeed: self-contained (portable) and framework-dependent (lightweight).
+- [ ] Each publish output contains `Stretching.exe` and no `.pdb`.
+- [ ] `Stretching.exe` file properties show version `1.0.0` in both packages.
+- [ ] Each ZIP contains `Stretching.exe`, `README.md`, and `LICENSE` inside a top-level folder matching the ZIP name.
+- [ ] The SHA256 checksums match the values published with the release.
 - [ ] On a clean Windows Sandbox or VM without .NET:
   - [ ] `where dotnet` fails.
-  - [ ] The ZIP extracts cleanly.
-  - [ ] `Stretching.exe` launches without an installer, .NET, or an admin prompt.
-  - [ ] The tray icon appears and can be pinned from the overflow flyout.
+  - [ ] Both ZIPs extract cleanly.
+  - [ ] **Lightweight:** `Stretching.exe` shows the standard Windows "You must install or update .NET to run this application" dialog; its button opens Microsoft's official .NET download page. After installing the .NET 10 Desktop Runtime (Windows x64), the app launches normally.
+  - [ ] **Portable:** `Stretching.exe` launches without an installer, .NET, or an admin prompt.
+  - [ ] For each package (or at minimum the portable one): the tray icon appears and can be pinned from the overflow flyout.
   - [ ] The reminder popup shows a category heading and message; Done, Snooze, Escape, Enter, and X work.
   - [ ] Settings open, save, and persist after the app restarts.
   - [ ] Pause/Resume works and the tray tooltip updates.
   - [ ] Launching a second copy shows the already-running message.
   - [ ] Exit leaves no `Stretching` process running.
-  - [ ] Only expected files are created: `%LOCALAPPDATA%\Stretching\messages.json` on first launch, `settings.json` after Save, and the `%TEMP%\.net\Stretching` single-file extraction folder.
+  - [ ] Only expected files are created: `%LOCALAPPDATA%\Stretching\messages.json` on first launch, `settings.json` after Save, and (portable only) the `%TEMP%\.net\Stretching` single-file extraction folder.
 - [ ] SmartScreen behavior is noted and explained in the README/release notes.
 
 ## Documentation

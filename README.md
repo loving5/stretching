@@ -10,20 +10,29 @@ Stretching is a lightweight, non-obtrusive Windows tray app that reminds you to 
 - A reminder every **1–240 minutes** (default: 30).
 - **Snooze** for 5, 10, 15, or 20 minutes (default: 5).
 - Pause/resume, custom messages, and sleep/lock awareness.
-- No installer, .NET install, administrator rights, accounts, telemetry, or internet.
+- No accounts, telemetry, ads, or internet access.
 - Only one copy can run at a time.
 
 ## Requirements
 
 - 64-bit Windows. Windows 11 is tested; Windows 10 22H2 is best-effort.
-- No .NET installation or administrator rights needed.
+- **Lightweight version:** the **.NET 10 Desktop Runtime** (free, from Microsoft). Its installer asks for admin rights once.
+- **Portable version:** nothing — no .NET install and no admin rights needed.
 
 ## Download and run
 
-1. Download `Stretching-v1.0.0-win-x64.zip` from the [Releases page](https://github.com/loving5/stretching/releases).
-2. Extract the ZIP. Do not run the app from inside the ZIP preview.
-3. Run `Stretching.exe`.
-4. If the tray icon is hidden, click the **`^`** chevron and drag it onto the taskbar.
+Two downloads are available on the [Releases page](https://github.com/loving5/stretching/releases):
+
+- **`Stretching-v1.0.0-win-x64.zip` (~115 KB)** — the lightweight version. It needs the **.NET 10 Desktop Runtime** installed once: get the **Windows x64** installer from [Microsoft's official .NET 10 download page](https://dotnet.microsoft.com/download/dotnet/10.0). If the runtime is missing, Windows shows a prompt with a button that opens that page.
+- **`Stretching-v1.0.0-win-x64-portable.zip` (~44 MB)** — the portable version. Nothing to install; it is a bigger download because the runtime is built in.
+
+Not sure which? Pick **portable** for zero setup, or **lightweight** if you already have .NET 10 or don't mind a one-time install.
+
+Then:
+
+1. Extract the ZIP. Do not run the app from inside the ZIP preview.
+2. Run `Stretching.exe`.
+3. If the tray icon is hidden, click the **`^`** chevron and drag it onto the taskbar.
 
 The first launch may show a SmartScreen warning because the app is unsigned. Choose **More info → Run anyway**, but only for an official download.
 
@@ -78,11 +87,12 @@ Delete a category to restore its built-ins; delete the file to restore all. Chan
 - **Settings:** `%LOCALAPPDATA%\Stretching\settings.json` (created on the first **Save**).
 - **Messages:** `%LOCALAPPDATA%\Stretching\messages.json`.
 - No network, accounts, telemetry, ads, cloud, or database. Files are plain local JSON and are not encrypted.
-- **Uninstall:** choose **Exit**, delete the extracted app folder, and optionally delete `%LOCALAPPDATA%\Stretching` and `%TEMP%\.net\Stretching`.
+- **Uninstall:** choose **Exit**, delete the extracted app folder, and optionally delete `%LOCALAPPDATA%\Stretching` and (portable version only) `%TEMP%\.net\Stretching`.
 
 ## Troubleshooting
 
 - **SmartScreen / unknown publisher:** expected for an unsigned app. Use **More info → Run anyway** only for an official download.
+- **"You must install or update .NET to run this application":** you are using the lightweight version without the runtime. Click **Yes** in that dialog to open Microsoft's official download page, install the **.NET 10 Desktop Runtime (Windows x64)**, and run the app again — or switch to the portable download.
 - **No tray icon:** check the `^` overflow area and Task Manager for `Stretching.exe`.
 - **"Stretching is already running":** use the existing tray icon.
 - **No reminders:** check Pause, the interval, the monitor with the mouse, and whether your message arrays are empty.
@@ -103,9 +113,10 @@ Delete a category to restore its built-ins; delete the file to restore all. Chan
 
 ```powershell
 Get-FileHash .\Stretching-v1.0.0-win-x64.zip -Algorithm SHA256
+Get-FileHash .\Stretching-v1.0.0-win-x64-portable.zip -Algorithm SHA256
 ```
 
-Compare with the `.sha256` file or the hash on the Releases page.
+Compare with the matching `.sha256` file or the hash on the Releases page.
 
 ## Build from source
 
@@ -117,6 +128,16 @@ dotnet run --project src/Stretching
 ```
 
 Build output: `src\Stretching\bin\Debug\net10.0-windows\`. See [TESTING.md](TESTING.md).
+
+### Publish the release builds
+
+```powershell
+# Lightweight (framework-dependent; requires the .NET 10 Desktop Runtime)
+dotnet publish src\Stretching\Stretching.csproj -c Release -r win-x64 --self-contained false -p:PublishSingleFile=true -p:DebugType=None -p:DebugSymbols=false
+
+# Portable (self-contained; nothing to install)
+dotnet publish src\Stretching\Stretching.csproj -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true -p:DebugType=None -p:DebugSymbols=false
+```
 
 ## License
 
