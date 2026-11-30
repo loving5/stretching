@@ -65,6 +65,15 @@ internal sealed class TrayAppContext : ApplicationContext
             ContextMenuStrip = _menu
         };
 
+        // Startup feedback: a single balloon tip. Windows may suppress it
+        // (notifications/Focus Assist off), which degrades gracefully to
+        // the previous silent startup with the tray icon still present.
+        _notifyIcon.ShowBalloonTip(
+            3000,
+            "Stretching",
+            $"Running in the background. First reminder in {_settings.ReminderIntervalMinutes} minutes.",
+            ToolTipIcon.Info);
+
         _reminderTimer = new System.Windows.Forms.Timer();
         _reminderTimer.Tick += OnReminderTimerTick;
 

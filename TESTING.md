@@ -80,6 +80,8 @@ Run these checks before a release. There is no automated test project; this app'
 
 ## Tray icon and tooltip
 
+- [ ] On startup, a notification shows "Stretching" with "Running in the background. First reminder in X minutes." and X matches the saved interval.
+- [ ] With Windows notifications or Focus Assist turned off, no startup notification appears and the app still runs normally in the tray.
 - [ ] The executable icon appears in Explorer.
 - [ ] The tray icon is the custom stretching figure, not the generic system icon.
 - [ ] The icon is sharp at 100%, 125%, 150%, and 200% scaling.

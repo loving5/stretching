@@ -33,6 +33,8 @@ Extract the ZIP and run `Stretching.exe`.
 ## First launch
 The app is unsigned, so Windows SmartScreen may warn about an unknown publisher. Choose **More info**, then **Run anyway**, if you downloaded it from this release.
 
+On startup, a notification confirms the app is running and shows when the first reminder will appear. After that it sits quietly in the tray. (If Windows notifications or Focus Assist are off, the notification is skipped.)
+
 ## SHA256
 - `Stretching-v1.0.0-win-x64.zip` — `3DA4B6DF586E84C54AFFEAA1AE3A247B9FD50D6716EC3FC11FA08025CF1241EA`
 - `Stretching-v1.0.0-win-x64-portable.zip` — `52E45174253576F47BCE4F9606F83DF7A5431D43C945B82D77DEC87BC3682DDC`
