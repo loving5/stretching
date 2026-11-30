@@ -7,10 +7,13 @@
     <UseWindowsForms>true</UseWindowsForms>
     <ImplicitUsings>enable</ImplicitUsings>
     <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <!-- Dynamic PGO re-JITs the warmed-up WinForms UI after the first few
+         interactions, adding about 10 MB of native code to this small tray app. -->
+    <TieredPGO>false</TieredPGO>
     <AssemblyName>Stretching</AssemblyName>
     <RootNamespace>Stretching</RootNamespace>
-    <Version>1.1.0</Version>
-    <InformationalVersion>1.1.0</InformationalVersion>
+    <Version>1.1.1</Version>
+    <InformationalVersion>1.1.1</InformationalVersion>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <ApplicationIcon>Assets\Stretching.ico</ApplicationIcon>
   </PropertyGroup>

@@ -108,7 +108,7 @@ internal sealed class TrayAppContext : ApplicationContext
 
     private void ShowSettings()
     {
-        if (_settingsForm is null)
+        if (_settingsForm is null || _settingsForm.IsDisposed)
         {
             _settingsForm = new SettingsForm();
             _settingsForm.SaveRequested += OnSettingsSaveRequested;

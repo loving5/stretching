@@ -18,8 +18,8 @@ Stretching is a lightweight, non-obtrusive Windows tray app that reminds you to 
 
 Two editions are available on the [Releases page](https://github.com/loving5/stretching/releases):
 
-- **Lightweight** — `Stretching-v1.1.0-win-x64.zip` (~115 KB). Needs the free **.NET 10 Desktop Runtime** installed once: get the **Windows x64** installer from [Microsoft's official download page](https://dotnet.microsoft.com/download/dotnet/10.0). If the runtime is missing, Windows shows a prompt with a button that opens that page.
-- **Portable** — `Stretching-v1.1.0-win-x64-portable.zip` (~44 MB). Nothing to install; it is a bigger download because the runtime is built in.
+- **Lightweight** — `Stretching-v1.1.1-win-x64.zip` (~115 KB). Needs the free **.NET 10 Desktop Runtime** installed once: get the **Windows x64** installer from [Microsoft's official download page](https://dotnet.microsoft.com/download/dotnet/10.0). If the runtime is missing, Windows shows a prompt with a button that opens that page.
+- **Portable** — `Stretching-v1.1.1-win-x64-portable.zip` (~44 MB). Nothing to install; it is a bigger download because the runtime is built in.
 
 Not sure which? Pick **portable** for zero setup, or **lightweight** if you already have .NET 10 or don't mind a one-time install.
 
@@ -36,8 +36,8 @@ The app is unsigned, so Windows SmartScreen may warn about an unknown publisher.
 On startup, a notification confirms the app is running and shows when the first reminder will appear. After that it sits quietly in the tray. (If Windows notifications or Focus Assist are off, the notification is skipped.)
 
 ## SHA256
-- `Stretching-v1.1.0-win-x64.zip` — `83AFBDAFE8BFEDC5402732FCEBB278E8E328FAEB719CD128A71669D6B9D04FA4`
-- `Stretching-v1.1.0-win-x64-portable.zip` — `27F29DCF784C47DE19515AFFB1FA08E74B9A843908F8112ACDDE51C4C632F440`
+- `Stretching-v1.1.1-win-x64.zip` — `D90BB51FE5D76716C46AAF38CDFE7EBAB21A062FD9782F28470D29437C33C021`
+- `Stretching-v1.1.1-win-x64-portable.zip` — `57FF4D8E0450C4FA11E8B3C647CD85974DC550D397C651524C99C6A34949D1F9`
 
 See the README in the ZIP for full usage, settings, and custom-message details.
 

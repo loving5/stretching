@@ -31,6 +31,7 @@ Run these checks before a release. There is no automated test project; this app'
 - [ ] Changing the interval restarts a pending normal wait.
 - [ ] Changing the interval during a snooze preserves the snooze; the new interval applies afterward.
 - [ ] A read-only or unwritable settings location shows a save error and leaves the window open.
+- [ ] If Settings was closed by Windows or another program (not X/Cancel/Escape), opening Settings again recreates it instead of crashing.
 
 ## Settings fallback
 
@@ -123,9 +124,10 @@ Run these checks before a release. There is no automated test project; this app'
 
 Use a Release build and built-in Windows tools. Do not add diagnostic code to the app.
 
-- [ ] Start the Release build.
-- [ ] In Task Manager → Details, show **GDI Objects**, **USER Objects**, **Handles**, **Threads**, **Working Set**, and **CPU**.
-- [ ] Record a baseline after the app has been idle for one minute.
+Measure **Memory (private working set)** in Task Manager → Details (or the Processes tab); this is not the same as total working set or commit size.
+
+- [ ] Start the Release build and record the baseline after it has been idle for one minute (about 7 MB private working set).
+- [ ] Open and close the tray menu about 20 times (for example, toggle Pause/Resume). This warms up the WinForms UI without opening Settings.
 - [ ] Set the interval to 1 minute and let 10–15 popups appear and be dismissed.
 - [ ] Open and close Settings about 20 times.
 - [ ] Toggle Pause/Resume about 20 times.
@@ -135,7 +137,7 @@ Use a Release build and built-in Windows tools. Do not add diagnostic code to th
 - [ ] Working set is stable apart from normal variation; look for a steady upward trend.
 - [ ] Optional: repeat with Sysinternals Process Explorer for more detail.
 
-A small one-time increase after the first Settings open is expected; repeated opens should not keep increasing the counts.
+Expected with `<TieredPGO>false</TieredPGO>`: the app starts at about 7 MB and settles at roughly 12 MB after 20 menu opens or 14 MB after 20 Settings opens. Without it, the same steps reached 22–24 MB because dynamic PGO re-JITs the warmed-up UI. A small native/JIT warm-up (about 0.03–0.1 MB per interaction) remains; repeated opens should not grow handles, GDI, or USER objects.
 
 ## Release package and clean machine
 
